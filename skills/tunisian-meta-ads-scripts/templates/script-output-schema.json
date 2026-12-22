@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TunisianMetaAdsScriptBatch",
+  "type": "object",
+  "required": ["strategySummary", "scripts"],
+  "properties": {
+    "strategySummary": {
+      "type": "object",
+      "required": ["campaignAngle", "andromedaDiversityNote", "assignedPlan"],
+      "properties": {
+        "campaignAngle": { "type": "string" },
+        "andromedaDiversityNote": { "type": "string" },
+        "assignedPlan": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["scriptNumber", "funnel", "awareness", "framework", "angle", "hookConcept", "characterName"],
+            "properties": {
+              "scriptNumber": { "type": "integer" },
+              "funnel": { "type": "string", "enum": ["TOFU", "MOFU", "BOFU", "TOFU/MOFU", "MOFU/BOFU"] },
+              "awareness": { "type": "string" },
+              "framework": { "type": "string" },
+              "angle": { "type": "string" },
+              "hookConcept": { "type": "string" },
+              "characterName": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "scripts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scriptNumber",
+          "title",
+          "hookHeadline",
+          "funnelStage",
+          "awarenessStage",
+          "framework",
+          "angle",
+          "dialect",
+          "durationSeconds",
+          "wordCount",
+          "fullVoText",
+          "metaPrimaryText",
+          "metaHeadline",
+          "lookAndColor",
+          "musicAndSound",
+          "plans"
+        ],
+        "properties": {
+          "scriptNumber": { "type": "integer" },
+          "title": { "type": "string" },
+          "hookHeadline": { "type": "string", "description": "3-6 word on-screen hook headline inside 9:16 safe zone" },
+          "funnelStage": { "type": "string" },
+          "awarenessStage": { "type": "string" },
+          "framework": { "type": "string" },
+          "angle": { "type": "string" },
+          "dialect": { "type": "string", "enum": ["derja_mix", "derja_pure", "msa", "french"] },
+          "durationSeconds": { "type": "integer" },
+          "wordCount": { "type": "integer" },
+          "fullVoText": { "type": "string", "description": "Clean spoken text with zero brackets or stage notes" },
+          "safeCutAlternativeHook": { "type": "string", "description": "Optional Meta-policy bulletproof opening for sensitive categories" },
+          "metaPrimaryText": { "type": "string" },
+          "metaHeadline": { "type": "string" },
+          "lookAndColor": { "type": "string" },
+          "musicAndSound": { "type": "string" },
+          "plans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "planCode",
+                "timeRange",
+                "beatType",
+                "voLine",
+                "visualDirection",
+                "editingAndSfx",
+                "brollQuery",
+                "brollAltQueries",
+                "brollMeaningNote",
+                "sourceTag",
+                "productShotCodes"
+              ],
+              "properties": {
+                "planCode": { "type": "string", "example": "S01-P01" },
+                "timeRange": { "type": "string", "example": "0:00–0:04" },
+                "beatType": { "type": "string", "enum": ["HOOK", "BODY", "PROOF", "CTA"] },
+                "voLine": { "type": "string" },
+                "visualDirection": { "type": "string" },
+                "editingAndSfx": { "type": "string" },
+                "brollQuery": { "type": "string", "description": "2-4 English words + POV tag" },
+                "brollAltQueries": { "type": "array", "items": { "type": "string" } },
+                "brollMeaningNote": { "type": "string" },
+                "sourceTag": { "type": "string", "enum": ["Stock", "Film it", "Motion graphic", "Mix", "AI Generate"] },
+                "productShotCodes": { "type": "array", "items": { "type": "string" } },
+                "shotCode": { "type": "string" },
+                "flowVideoPrompt": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
